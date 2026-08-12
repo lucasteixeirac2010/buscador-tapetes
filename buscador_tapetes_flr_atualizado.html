@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapete Emborrachado - FLR Auto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0E7A3C 0%, #1a5a45 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0E7A3C 0%, #1a5a45 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-logo {
+            height: 50px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            max-height: 100%;
+            width: auto;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .search-section {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #0E7A3C;
+            box-shadow: 0 0 0 3px rgba(14, 122, 60, 0.1);
+        }
+
+        .btn-buscar {
+            width: 100%;
+            padding: 14px;
+            background: #0E7A3C;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-buscar:hover {
+            background: #0a5a2f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(14, 122, 60, 0.3);
+        }
+
+        .btn-buscar:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .result-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0E7A3C;
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0E7A3C;
+            margin-bottom: 10px;
+        }
+
+        .result-info {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .info-value {
+            color: #0E7A3C;
+            font-weight: 600;
+        }
+
+        .no-result {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ead54;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(0);
+        }
+
+        .message-info {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .categories {
+            display: none !important;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .category-card {
+            background: #f0f8f4;
+            border: 2px solid #0E7A3C;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            background: #0E7A3C;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .category-card-title {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .category-card-count {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-logo">
+                <svg viewBox="0 0 900 800" xmlns="http://www.w3.org/2000/svg" style="height: 50px;">
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="200" font-weight="900" fill="white" font-family="Arial, sans-serif">FLR</text>
+                    <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-size="80" font-weight="bold" fill="white" font-family="Arial, sans-serif">AUTO</text>
+                </svg>
+            </div>
+            <h1>Tapete Emborrachado, Modelo Bandeja</h1>
+            <p>FLR Auto - Peças e Acessórios para o seu veículo</p>
+        </div>
+
+        <div class="content">
+            <div class="search-section">
+                <div class="form-group">
+                    <label for="marca">Marca do Veículo</label>
+                    <select id="marca" onchange="atualizarModelos()">
+                        <option value="">Selecione a marca...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelo">Modelo</label>
+                    <select id="modelo">
+                        <option value="">Selecione o modelo...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ano">Ano (Opcional)</label>
+                    <input type="text" id="ano" placeholder="Ex: 2020, 2023...">
+                </div>
+
+                <button class="btn-buscar" onclick="buscar()">Verificar Disponibilidade</button>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="results" id="results"></div>
+
+            <div class="categories">
+                <div class="category-card" onclick="carregarMarca('BYD')">
+                    <div class="category-card-title">BYD</div>
+                    <div class="category-card-count">12 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('CHEVROLET')">
+                    <div class="category-card-title">CHEVROLET</div>
+                    <div class="category-card-count">18 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('FIAT')">
+                    <div class="category-card-title">FIAT</div>
+                    <div class="category-card-count">10 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('FORD')">
+                    <div class="category-card-title">FORD</div>
+                    <div class="category-card-count">8 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('HONDA')">
+                    <div class="category-card-title">HONDA</div>
+                    <div class="category-card-count">3 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('HYUNDAI')">
+                    <div class="category-card-title">HYUNDAI</div>
+                    <div class="category-card-count">6 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('KIA')">
+                    <div class="category-card-title">KIA</div>
+                    <div class="category-card-count">11 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('NISSAN')">
+                    <div class="category-card-title">NISSAN</div>
+                    <div class="category-card-count">3 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('PEUGEOT')">
+                    <div class="category-card-title">PEUGEOT</div>
+                    <div class="category-card-count">5 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('RENAULT')">
+                    <div class="category-card-title">RENAULT</div>
+                    <div class="category-card-count">6 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('TOYOTA')">
+                    <div class="category-card-title">TOYOTA</div>
+                    <div class="category-card-count">12 modelos</div>
+                </div>
+                <div class="category-card" onclick="carregarMarca('VOLKSWAGEN')">
+                    <div class="category-card-title">VOLKSWAGEN</div>
+                    <div class="category-card-count">9 modelos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const catalogo = {
+            "BYD": [
+                {"modelo": "DOLPHIN", "anos": "2023/...", "tapete_interno": "19820", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20027", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "MINI DOLPHIN (SEAGULL)", "anos": "2024/...", "tapete_interno": "19823", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20839", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "HAN EV", "anos": "2023/...", "tapete_interno": "19819", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20840", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "KING", "anos": "2024/...", "tapete_interno": "20843V", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20842", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SHARK", "anos": "2024/...", "tapete_interno": "22553", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "22554", "descricao_porta": "TAPETE CAÇAMBA - MODELO EMBORRACHADO PRETO"},
+                {"modelo": "SEAL", "anos": "2023/...", "tapete_interno": "20870", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20028V", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "TANG EV 7 LUGARES", "anos": "2024/...", "tapete_interno": "20845V", "descricao_tapete": "JOGO DE TAPETE INTERNO - 4 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20844", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SONG PLUS", "anos": "2023/...", "tapete_interno": "19821", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20029", "descricao_porta": "PROTETOR PORTA MALAS - MODELO EMBORRACHADO, PRETO"},
+                {"modelo": "SONG PRO", "anos": "2024/...", "tapete_interno": "19064", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "YUAN PLUS", "anos": "2022/...", "tapete_interno": "19822", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20030", "descricao_porta": "PROTETOR PORTA MALAS - MODELO EMBORRACHADO, PRETO"},
+                {"modelo": "YUAN PRO", "anos": "2024/...", "tapete_interno": "23018", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "ARRIZO 6 PRO", "anos": "2025/...", "tapete_interno": "23619", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "CHEVROLET": [
+                {"modelo": "ONIX HATCH", "anos": "2020/...", "tapete_interno": "21254", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20001", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "ONIX PLUS SEDAN", "anos": "2020/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15969", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "CAMARO", "anos": "2016/2024", "tapete_interno": "21251", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "CRUZE SEDAN", "anos": "2009/2019", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19656", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "EQUINOX", "anos": "2025/...", "tapete_interno": "21250V", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "EQUINOX", "anos": "2018/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15516", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "MONTANA", "anos": "2023/...", "tapete_interno": "20869V", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "TRACKER 2020-2024", "anos": "2020/2024", "tapete_interno": "21255", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "TRACKER 2014-2019", "anos": "2014/2019", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19658", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "TRACKER 2020+", "anos": "2020/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "12634", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, PRETO"},
+                {"modelo": "TRAILBLAZER 2015-2020", "anos": "2015/2020", "tapete_interno": "20163V", "descricao_tapete": "JOGO DE TAPETE INTERNO - 4 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "TRAILBLAZER 2021+", "anos": "2021/...", "tapete_interno": "20164", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "TRAX 2025+", "anos": "2025/...", "tapete_interno": "21253", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "SPIN 5 LUGARES 2025+", "anos": "2025/...", "tapete_interno": "23139", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23981", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SPIN 7 LUGARES 2025+", "anos": "2025/...", "tapete_interno": "23138", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23980", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SILVERADO 1500 CREWCAB", "anos": "2018/...", "tapete_interno": "21252", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "CITROËN C3", "anos": "2024/...", "tapete_interno": "21249", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "CITROËN C3-XR", "anos": "2015/2021", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19671", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+            ],
+            "FIAT": [
+                {"modelo": "ARGO", "anos": "2018/...", "tapete_interno": "23213", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23195", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "CRONOS", "anos": "2018/...", "tapete_interno": "23206", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19040", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "FASTBACK", "anos": "2023/...", "tapete_interno": "23017", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20002", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "PULSE", "anos": "2022/...", "tapete_interno": "23016", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23204", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "MOBI", "anos": "2016/...", "tapete_interno": "23021", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "FREEMONT", "anos": "2011/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15915", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "TORO CABINE DUPLA", "anos": "2016/...", "tapete_interno": "21269", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "STRADA CABINE SIMPLES", "anos": "2021/...", "tapete_interno": "23020", "descricao_tapete": "JOGO DE TAPETE INTERNO - 2 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23023", "descricao_porta": "PROTETOR PORTA MALAS CAÇAMBA - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "STRADA CABINE DUPLA", "anos": "2021/...", "tapete_interno": "23019", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "FIORINO", "anos": "2020/...", "tapete_interno": "23024", "descricao_tapete": "JOGO DE TAPETE INTERNO - 2 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23221", "descricao_porta": "PROTETOR PORTA MALAS CAÇAMBA - MODELO BANDEJA, EMBORRACHADO PRETO"},
+            ],
+            "FORD": [
+                {"modelo": "ECOSPORT 2013+", "anos": "2013/...", "tapete_interno": "13237", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "ECOSPORT 2018+", "anos": "2018/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "14000", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA"},
+                {"modelo": "BRONCO SPORT 2021+", "anos": "2021/...", "tapete_interno": "15038", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO", "porta_malas": "14963", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "EDGE 2015+", "anos": "2015/...", "tapete_interno": "19800", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "FUSION 2013-2020", "anos": "2013/2020", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19674", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "MAVERICK 2022+", "anos": "2022/...", "tapete_interno": "20170", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19839", "descricao_porta": "PROTETOR PORTA MALAS CAÇAMBA - MODELO BORRACHA"},
+                {"modelo": "MUSTANG 2015-2022", "anos": "2015/2022", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19675", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "F150 2015-2025", "anos": "2015/2025", "tapete_interno": "20037", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19841", "descricao_porta": "PROTETOR PORTA MALAS CAÇAMBA - MODELO EMBORRACHADO PRETO"},
+            ],
+            "HONDA": [
+                {"modelo": "CITY", "anos": "2015/2022", "tapete_interno": "19796", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "14004", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "FIT 2014-2020", "anos": "2014/2020", "tapete_interno": "19792", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "15966", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "FIT 2021+", "anos": "2021/...", "tapete_interno": "19794", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "HYUNDAI": [
+                {"modelo": "HB20 2025+", "anos": "2025/...", "tapete_interno": "23971", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23983V", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "IX35", "anos": "2014/2020", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "14001", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "TUCSON 2019-2020", "anos": "2019/2020", "tapete_interno": "15497", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "TUCSON 2023+", "anos": "2023/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19682", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "AZERA", "anos": "2016/2018", "tapete_interno": "21279", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "SANTA FE", "anos": "2013/2019", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "KIA": [
+                {"modelo": "BONGO", "anos": "2020/...", "tapete_interno": "21290", "descricao_tapete": "JOGO DE TAPETE INTERNO - 2 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "SPORTAGE NQ5 2022+", "anos": "2022/...", "tapete_interno": "21291", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19686", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SPORTAGE 2010-2017", "anos": "2010/2017", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19686", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SPORTAGE 2018-2021", "anos": "2018/2021", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "12639", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SORENTO 2018-2020", "anos": "2018/2020", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "14008", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "CARNIVAL 2021+", "anos": "2021/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15904", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "CERATO 2015-2018", "anos": "2015/2018", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15905", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "EV5", "anos": "2023/...", "tapete_interno": "21289", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "EV9", "anos": "2023/...", "tapete_interno": "21287", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "NIRO EV", "anos": "2023/...", "tapete_interno": "21288", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "SORENTO 2021-2022", "anos": "2021/2022", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "NISSAN": [
+                {"modelo": "SENTRA 2019-2022", "anos": "2019/2022", "tapete_interno": "19802", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "SENTRA 2013-2018", "anos": "2013/2018", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19710", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SENTRA 2021+", "anos": "2021/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19711", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+            ],
+            "PEUGEOT": [
+                {"modelo": "PEUGEOT 208 2025+", "anos": "2025/...", "tapete_interno": "23974", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "23978V", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "PEUGEOT 2008 2023+", "anos": "2023/...", "tapete_interno": "21311", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "14448", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "PEUGEOT 4008 2020+", "anos": "2020/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "14449", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "PEUGEOT 5008 2017-2021", "anos": "2017/2021", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15914", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "PEUGEOT 4008 2017-2020", "anos": "2017/2020", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "RENAULT": [
+                {"modelo": "DUSTER 2025+", "anos": "2025/...", "tapete_interno": "23209", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "DUSTER 2011-2017", "anos": "2011/2017", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "12630", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "DUSTER 2018-2024", "anos": "2018/2024", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19713", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "KWID 2022+", "anos": "2022/...", "tapete_interno": "21313", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "CAPTUR 2015-2024", "anos": "2015/2024", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19712", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "SUZUKI JIMNY 2016-2019", "anos": "2016/2019", "tapete_interno": "15037", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "TOYOTA": [
+                {"modelo": "COROLLA 2005-2013", "anos": "2005/2013", "tapete_interno": "14097", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19716", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "COROLLA 2015-2019", "anos": "2015/2019", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15525", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "COROLLA HYBRID 2020+", "anos": "2020/...", "tapete_interno": "19069", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO", "porta_malas": "13233", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO"},
+                {"modelo": "COROLLA 2020-2024", "anos": "2020/2024", "tapete_interno": "19805", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO", "porta_malas": "19714", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "COROLLA CROSS 2021+", "anos": "2021/...", "tapete_interno": "19070", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "14450", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "COROLLA CROSS 2023+", "anos": "2023/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19715", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "YARIS SEDAN 2023+", "anos": "2023/...", "tapete_interno": "21320", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "YARIS CROSS 2023+", "anos": "2023/...", "tapete_interno": "21321", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "YARIS 2022+", "anos": "2022/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "15962", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "RAV4 2013-2018", "anos": "2013/2018", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19717", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "RAV4 2020+", "anos": "2020/...", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "13234", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, PRETO"},
+                {"modelo": "TESLA MODEL 3 2024+", "anos": "2024/...", "tapete_interno": "21317", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+            ],
+            "VOLKSWAGEN": [
+                {"modelo": "AMAROK 2010+", "anos": "2010/...", "tapete_interno": "20202", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "GOLF MK6 2010-2013", "anos": "2010/2013", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19719", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "GOLF MK7", "anos": "2012/2017", "tapete_interno": "19811", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19720", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "POLO HATCH 2004-2018", "anos": "2004/2018", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19722", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "POLO 2019-2024", "anos": "2019/2024", "tapete_interno": "19810", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "19723", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "POLO 2018-2021", "anos": "2018/2021", "tapete_interno": "19809", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "20000", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "T-CROSS 2019-2023", "anos": "2019/2023", "tapete_interno": "N/A", "descricao_tapete": "", "porta_malas": "19721", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+                {"modelo": "T-CROSS 2022+", "anos": "2022/...", "tapete_interno": "19814", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "N/A", "descricao_porta": ""},
+                {"modelo": "TIGUAN 2018+", "anos": "2018/...", "tapete_interno": "15505", "descricao_tapete": "JOGO DE TAPETE INTERNO - 3 PEÇAS MODELO BANDEJA, EMBORRACHADO PRETO", "porta_malas": "15528", "descricao_porta": "PROTETOR PORTA MALAS - MODELO BANDEJA, EMBORRACHADO PRETO"},
+            ]
+        };
+
+        function inicializar() {
+            const marcaSelect = document.getElementById('marca');
+            Object.keys(catalogo).sort().forEach(marca => {
+                const option = document.createElement('option');
+                option.value = marca;
+                option.textContent = marca;
+                marcaSelect.appendChild(option);
+            });
+        }
+
+        function carregarMarca(marcaNome) {
+            document.getElementById('marca').value = marcaNome;
+            atualizarModelos();
+            document.getElementById('marca').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function atualizarModelos() {
+            const marcaSelecionada = document.getElementById('marca').value;
+            const modeloSelect = document.getElementById('modelo');
+            const resultados = document.getElementById('results');
+            
+            modeloSelect.innerHTML = '<option value="">Selecione o modelo...</option>';
+            resultados.classList.remove('show');
+            
+            if (!marcaSelecionada) return;
+
+            const modelos = catalogo[marcaSelecionada];
+            modelos.forEach(m => {
+                const option = document.createElement('option');
+                option.value = m.modelo;
+                option.textContent = m.modelo;
+                option.dataset.anos = m.anos;
+                option.dataset.tapete = m.tapete_interno;
+                option.dataset.descTapete = m.descricao_tapete;
+                option.dataset.porta = m.porta_malas;
+                option.dataset.descPorta = m.descricao_porta;
+                modeloSelect.appendChild(option);
+            });
+        }
+
+        function buscar() {
+            const marca = document.getElementById('marca').value;
+            const modelo = document.getElementById('modelo').value;
+            const ano = document.getElementById('ano').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const resultados = document.getElementById('results');
+
+            errorDiv.classList.remove('show');
+            resultados.classList.remove('show');
+
+            if (!marca || !modelo) {
+                errorDiv.textContent = '❌ Por favor, selecione marca e modelo do veículo.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            const modelos = catalogo[marca];
+            const encontrado = modelos.find(m => m.modelo === modelo);
+
+            if (!encontrado) {
+                errorDiv.textContent = '❌ Modelo não encontrado no catálogo.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            let html = `<div class="result-item">
+                            <div class="result-title">✅ ${marca} ${modelo}</div>
+                            <div class="result-info">
+                                <span class="info-label">Anos disponíveis:</span>
+                                <span class="info-value">${encontrado.anos}</span>
+                            </div>`;
+
+            if (encontrado.tapete_interno !== 'N/A') {
+                html += `<div class="result-info">
+                            <span class="info-label">Tapete Interno:</span>
+                            <span class="info-value">${encontrado.tapete_interno}</span>
+                        </div>
+                        <div class="result-info" style="font-size: 13px; color: #888; margin-left: 150px;">
+                            ${encontrado.descricao_tapete}
+                        </div>`;
+            } else {
+                html += `<div class="result-info">
+                            <span class="info-label">Tapete Interno:</span>
+                            <span class="info-value">❌ Não disponível</span>
+                        </div>`;
+            }
+
+            if (encontrado.porta_malas !== 'N/A') {
+                html += `<div class="result-info" style="margin-top: 10px;">
+                            <span class="info-label">Protetor Porta Malas:</span>
+                            <span class="info-value">${encontrado.porta_malas}</span>
+                        </div>
+                        <div class="result-info" style="font-size: 13px; color: #888; margin-left: 150px;">
+                            ${encontrado.descricao_porta}
+                        </div>`;
+            } else {
+                html += `<div class="result-info" style="margin-top: 10px;">
+                            <span class="info-label">Protetor Porta Malas:</span>
+                            <span class="info-value">❌ Não disponível</span>
+                        </div>`;
+            }
+
+            html += `<a href="https://wa.me/5527997678684?text=Olá! Gostaria de informações sobre os tapetes para ${marca} ${modelo} (${encontrado.anos}). Código do tapete: ${encontrado.tapete_interno !== 'N/A' ? encontrado.tapete_interno : 'N/A'}. Código da porta malas: ${encontrado.porta_malas !== 'N/A' ? encontrado.porta_malas : 'N/A'}." 
+                    target="_blank" class="btn-whatsapp">
+                    💬 Falar com Vendedor
+                </a>
+                <div class="message-info">Clique para enviar mensagem via WhatsApp</div>
+            </div>`;
+
+            resultados.innerHTML = html;
+            resultados.classList.add('show');
+            resultados.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicializar ao carregar
+        window.addEventListener('load', inicializar);
+
+        // Permitir buscar com Enter
+        document.getElementById('modelo').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') buscar();
+        });
+    </script>
+</body>
+</html>
